@@ -1,298 +1,181 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#15352d" />
-  <meta name="description" content="北海道の好きな味から、作り手と次の訪問先へ。地域の味を現地で体験し記録するフードクエスト。" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f6ee">
+  <meta name="description" content="TOBESUKIは、食の背景にいる人や動物、その土地に出会う体験をつくります。最初の企画は、小学生向けの酪農食育 MOO Lab. です。">
   <title>TOBESUKI｜味のつづきを、たどる。</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="/index-drfxcrpt.js"></script>
-  <link rel="stylesheet" crossorigin href="/index-bor2vwtq.css">
+  <script>
+    const params = new URLSearchParams(location.search);
+    if (params.get('stamp') || params.get('claim')) {
+      location.replace('/quest.html' + location.search + location.hash);
+    }
+  </script>
   <style>
-    .cycle-track {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      justify-content: center !important;
-      align-items: stretch !important;
-      gap: 12px 18px !important;
-      width: 100% !important;
-      margin: 0 auto !important;
-      padding: 0 !important;
+    :root {
+      color-scheme: light;
+      --paper: #f9f6ee;
+      --ink: #16372f;
+      --muted: #465b52;
+      --line: #d5d9cb;
+      --pale: #eeeade;
+      font-family: system-ui, -apple-system, "Hiragino Sans", Meiryo, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
     }
-    .cycle-track > div,
-    .cycle-track > i {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      min-height: 88px !important;
-      box-sizing: border-box !important;
-      margin: 0 !important;
-      padding: 0 !important;
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:focus-visible { outline: 2px solid #9b481d; outline-offset: 5px; }
+    p { line-height: 1.85; }
+    h1, h2, h3, p { margin: 0; }
+    .wrap { width: min(100% - 3rem, 70rem); margin-inline: auto; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .header-inner, .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 4.5rem;
     }
-    .cycle-track > div {
-      flex: 0 0 220px !important;
-      flex-direction: column !important;
-      text-align: center !important;
-      line-height: 1.2 !important;
-      gap: 2px !important;
+    .brand { font-size: 1.25rem; font-weight: 850; letter-spacing: .12em; text-decoration: none; }
+    .site-header nav a { font-size: .875rem; font-weight: 700; padding-block: .7rem; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+      padding-block: clamp(3rem, 8vw, 7.5rem);
     }
-    .cycle-track > i {
-      flex: 0 0 34px !important;
-      font-size: 24px !important;
-      line-height: 1 !important;
-      color: inherit !important;
+    .eyebrow { font-size: .875rem; font-weight: 750; letter-spacing: .08em; }
+    h1, h2 { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; }
+    h1 {
+      margin-block: .85rem 1.25rem;
+      font-size: clamp(2.6rem, 6.4vw, 5.5rem);
+      line-height: 1.12;
+      letter-spacing: -.055em;
     }
-    .cycle-track b,
-    .cycle-track strong,
-    .cycle-track small {
-      display: block !important;
-      margin: 0 !important;
-      line-height: 1.25 !important;
+    h1 span { display: block; }
+    .lead { max-width: 33rem; color: var(--muted); }
+    .button {
+      display: inline-flex;
+      gap: 1.2rem;
+      align-items: center;
+      min-height: 3rem;
+      margin-top: 1.5rem;
+      padding: .75rem 1.15rem;
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: .3rem;
     }
-    .cycle-track b {
-      font-size: 0.8rem !important;
-      letter-spacing: 0.14em !important;
-      color: #1d3d35 !important;
+    .button:hover { background: #285548; }
+    .pilot {
+      position: relative;
+      overflow: hidden;
+      min-height: 19rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(1.5rem, 4vw, 2.8rem);
+      background: #183b31;
+      color: #f9f6ee;
+      border-radius: .5rem;
+      isolation: isolate;
     }
-    .cycle-track strong {
-      font-size: 2.15rem !important;
-      font-weight: 500 !important;
-      letter-spacing: 0.02em !important;
-      color: #1d3d35 !important;
+    .pilot::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -10% -45% -70% 18%;
+      background: repeating-radial-gradient(ellipse at 74% 75%, transparent 0 1.15rem, #f9f6ee24 1.16rem 1.2rem);
+      transform: rotate(-18deg);
+      pointer-events: none;
     }
-    .cycle-track small {
-      font-size: 0.8rem !important;
-      opacity: 0.8 !important;
-      color: #1d3d35 !important;
+    .pilot-status { align-self: flex-start; padding: .35rem .7rem; border: 1px solid #cbd8be; border-radius: 2rem; font-size: .78rem; }
+    .pilot-name { font-size: clamp(2.6rem, 5vw, 4.35rem); line-height: 1.12; font-weight: 830; letter-spacing: -.05em; }
+    .pilot p:last-child { margin-top: .55rem; font-size: .92rem; }
+    .program { background: var(--pale); padding-block: clamp(2.5rem, 6vw, 5rem); scroll-margin-top: 1.5rem; }
+    h2 { margin-block: .55rem 1rem; font-size: clamp(1.9rem, 4vw, 3.05rem); line-height: 1.3; letter-spacing: -.035em; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      list-style: none;
+      margin: 1.85rem 0;
+      padding: 0;
+    }
+    .steps li { border-top: 1px solid #839481; padding: 1rem 0; }
+    h3 { font-size: 1.08rem; margin-bottom: .5rem; }
+    .steps p, .status p { color: var(--muted); font-size: .94rem; }
+    .status { background: var(--paper); border-radius: .35rem; padding: 1.1rem 1.3rem; }
+    .purpose { padding-block: clamp(2.3rem, 6vw, 5rem); }
+    .purpose p { max-width: 43rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner { font-size: .83rem; min-height: 5rem; }
+    @media (max-width: 700px) {
+      .wrap { width: calc(100% - 2rem); }
+      .hero, .steps { grid-template-columns: 1fr; }
+      .pilot { min-height: 14rem; }
+      .steps { gap: .5rem; }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <button class="brand" data-view="home" aria-label="ホームへ">
-        <span class="brand-mark">T</span><span><strong>TOBESUKI</strong><small>味のつづきを、たどる。</small></span>
-      </button>
-      <button class="account-pill" id="accountButton"><span class="account-dot"></span><span id="accountLabel">旅人登録</span></button>
-    </header>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="TOBESUKI ホーム">TOBESUKI</a>
+      <nav aria-label="メインメニュー"><a href="#program">体験を見る</a></nav>
+    </div>
+  </header>
 
-    <main>
-      <section class="view active" id="view-home">
-        <section class="hero">
-          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-          <div class="hero-copy reveal">
-            <p class="eyebrow"><span>HOKKAIDO FOOD QUEST</span><b>全道106拠点</b></p>
-            <h1>好きな味の<br><em>つづき</em>へ。</h1>
-            <p class="hero-lead">消えるかもしれない地域の味を、義務ではなく好奇心で訪ねる。作り手の物語が、次の一軒への地図になる。</p>
-            <div class="hero-actions">
-              <button class="primary-btn" data-view="map">現在地から探す <span>↗</span></button>
-              <button class="text-btn" data-view="discover">106の物語を見る</button>
-            </div>
-          </div>
-          <div class="quest-card reveal delay-1">
-            <div class="quest-card-top"><span>あなたの旅の記録</span><b>QUEST 01</b></div>
-            <div class="quest-stats"><strong id="heroStampCount">0</strong><span>/ 106<br>味印</span></div>
-            <div class="quest-progress"><i id="heroProgress"></i></div>
-            <p id="heroMessage">最初の一杯から、北海道の物語が動き出す。</p>
-          </div>
-        </section>
-
-        <section class="mission-section section-pad">
-          <div class="section-kicker">WHY NOW?</div>
-          <h2>「いつか」が、<br>間に合わない味がある。</h2>
-          <p>TOBESUKIが直接解決するのは、認知・訪問・購買・記録。後継者問題を大きく言い切らず、味が残るための需要と関係人口を積み重ねます。</p>
-          <div class="cycle-track">
-            <div><b>01</b><strong>好き</strong><small>味から始める</small></div><i>→</i>
-            <div><b>02</b><strong>知る</strong><small>背景に触れる</small></div><i>→</i>
-            <div><b>03</b><strong>訪ねる</strong><small>現地で味わう</small></div><i>→</i>
-            <div><b>04</b><strong>残す</strong><small>味印を刻む</small></div>
-          </div>
-        </section>
-
-        <section class="featured-section section-pad">
-          <div class="section-heading"><div><span class="section-kicker">STORY CHAINS</span><h2>物語で選ぶ、次の一軒</h2></div><button class="arrow-btn" data-view="discover">すべて見る</button></div>
-          <div class="feature-scroll" id="homeFeatures"></div>
-        </section>
-
-        <section class="qr-banner">
-          <div class="qr-seal">読<br>取</div><div><span>現地だけの出会いを記録</span><h2>QRを読んで、<br>味印を手に入れる。</h2><p>店頭の印を読み込むと、地域の物語と出会えます。</p></div>
-          <button class="cream-btn" id="homeQrButton">QRを読み取る</button>
-        </section>
-      </section>
-
-      <section class="view" id="view-discover">
-        <div class="page-head"><span>DISCOVER 106 STORIES</span><h1>全道の味を探す</h1><p>ランキングではなく、気になる考え方から選ぶ。</p></div>
-        <div class="sticky-tools">
-          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="店名・味・物語で検索" /></label>
-          <div class="filter-scroll" id="regionFilters"></div>
-          <div class="filter-scroll story-filter" id="storyFilters"></div>
+  <main>
+    <section class="hero wrap" aria-labelledby="main-title">
+      <div>
+        <p class="eyebrow">北海道の食と、そのつくり手に出会う</p>
+        <h1 id="main-title"><span>味のつづきを、</span><span>たどる。</span></h1>
+        <p class="lead">いつもの牛乳が、食卓に届くまで。牛の暮らしや酪農家の仕事を知り、味わい、次に何を選ぶかを考える。TOBESUKIは、食の背景に出会う体験をつくります。</p>
+        <a class="button" href="#program">最初の体験を見る <span aria-hidden="true">↓</span></a>
+      </div>
+      <aside class="pilot" aria-label="最初の体験">
+        <p class="pilot-status">開催準備中</p>
+        <div>
+          <p class="pilot-name">MOO Lab.</p>
+          <p>小学生のための酪農食育</p>
         </div>
-        <div class="result-meta"><strong id="resultCount">106</strong>件の物語 <button id="nearSortButton">現在地に近い順</button></div>
-        <div class="store-grid" id="storeGrid"></div>
-      </section>
+      </aside>
+    </section>
 
-      <section class="view map-view" id="view-map">
-        <div class="map-head">
-          <div><span>LIVE HOKKAIDO MAP</span><h1>今いる場所から、味へ。</h1></div>
-          <button class="locate-btn" id="locateButton">◎ 現在地を取得</button>
+    <section class="program" id="program" aria-labelledby="program-title">
+      <div class="wrap">
+        <p class="eyebrow">最初の体験 · MOO Lab.</p>
+        <h2 id="program-title">一杯の牛乳から、酪農を知る。</h2>
+        <p class="lead">牛乳や乳製品を入り口に、小学生が牛の暮らしと酪農家の仕事を学ぶ企画です。</p>
+        <ol class="steps">
+          <li><h3>牛と作り手を知る</h3><p>牛の過ごし方や、酪農家が毎日の仕事で大切にしていることを知る。</p></li>
+          <li><h3>味わって考える</h3><p>乳製品を味わい、味や栄養、生産の背景にどんな違いがあるか考える。</p></li>
+          <li><h3>食卓で選ぶ</h3><p>気づいたことを家族と話し、自分が食べものを選ぶときに大切にしたいことを考える。</p></li>
+        </ol>
+        <div class="status">
+          <h3>開催について</h3>
+          <p>日程・会場・参加費は調整中です。募集の詳細が決まり次第、このページでお知らせします。</p>
         </div>
-        <div id="mainMap" class="main-map"></div>
-        <div class="map-legend"><span><i class="legend-pin"></i>掲載拠点</span><span><i class="legend-user"></i>現在地</span><b id="mapStatus">ピンを選ぶと距離を表示</b></div>
-        <div class="nearby-panel"><div class="section-heading compact"><div><span class="section-kicker">NEAR YOU</span><h2>近くの味</h2></div></div><div id="nearbyList"></div></div>
-      </section>
+      </div>
+    </section>
 
-      <section class="view" id="view-journey">
-        <div class="page-head journey-head"><span>YOUR TASTE TRAIL</span><h1>旅の道筋</h1><p>「好き」の連鎖を、走れるルートに変える。</p></div>
-        <div class="journey-builder">
-          <div class="journey-summary"><span>選択中</span><strong><b id="routeCount">0</b> SPOTS</strong><p id="routeSummary">気になる店の「旅に追加」を押してください。</p></div>
-          <div id="routeTimeline" class="route-timeline empty"></div>
-          <div class="journey-actions"><button class="secondary-btn" id="autoRouteButton">近くから自動提案</button><button class="primary-btn" id="drawRouteButton">道筋を地図で見る</button></div>
-          <button class="save-route-btn" id="saveRouteButton">この旅をアカウントに保存</button>
-        </div>
-        <section class="route-philosophy section-pad"><span class="section-kicker">NOT A RANKING</span><h2>近いから、だけでは<br>つながない。</h2><p>同じ味の店を並べるのではなく、意味の連鎖を育てます。</p></section>
-      </section>
+    <section class="purpose wrap" aria-labelledby="purpose-title">
+      <h2 id="purpose-title">作り手にも価値が届く体験へ。</h2>
+      <p>体験が日ごろの食品選びにどうつながるか、そして協力する牧場に、追加の費用や作業に見合う収入が残るかを、小さな実証から確かめます。</p>
+    </section>
+  </main>
 
-      <section class="view" id="view-book">
-        <div class="book-hero">
-          <span>MY TASTE ARCHIVE</span><h1>旅の味印帳</h1><p>何軒回ったかではなく、どんな「好き」に出会ったか。</p>
-          <div class="book-count"><strong id="bookCount">0</strong><span>味との出会い</span></div>
-        </div>
-        <div class="book-controls"><p id="bookMessage">まだ白いページです。現地でQRを読み取ると、最初の印が残ります。</p><button class="primary-btn" id="bookQrButton">QRで記録</button></div>
-        <div class="stamp-book" id="stampBook"></div>
-      </section>
-    </main>
-
-    <nav class="bottom-nav" aria-label="メインメニュー">
-      <button class="active" data-view="home"><span>⌂</span><b>ホーム</b></button>
-      <button data-view="discover"><span>◇</span><b>探す</b></button>
-      <button data-view="map"><span>⌖</span><b>地図</b></button>
-      <button class="nav-quest" data-view="journey"><span>↝</span><b>旅程</b></button>
-      <button data-view="book"><span>印</span><b>味印帳</b></button>
-    </nav>
-  </div>
-
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="store-drawer" id="storeDrawer" aria-hidden="true"></aside>
-
-  <dialog class="modal" id="authModal">
-    <button class="modal-close" data-close-modal>×</button>
-    <span class="modal-kicker">TRAVELER ACCOUNT</span><h2 id="authTitle">旅の記録を、持ち歩く。</h2>
-    <p id="authIntro">登録すると味印と旅程がデータベースに保存され、別の端末でも続きを楽しめます。</p>
-    <form id="authForm">
-      <label id="nameField">旅人名<input name="name" autocomplete="name" placeholder="例：ミルク旅人" /></label>
-      <label>メールアドレス<input name="email" type="email" autocomplete="email" required /></label>
-      <label>パスワード<input name="password" type="password" minlength="8" autocomplete="current-password" required /></label>
-      <p class="form-error" id="authError"></p><button class="primary-btn wide" type="submit" id="authSubmit">無料で旅人登録</button>
-    </form>
-    <button class="auth-switch" id="authSwitch">登録済みの方はこちら</button>
-    <div class="signed-in-panel" id="signedInPanel" hidden><div class="traveler-avatar">旅</div><strong id="signedInName"></strong><small id="signedInEmail"></small><button class="secondary-btn" id="signOutButton">ログアウト</button></div>
-  </dialog>
-
-  <dialog class="modal qr-modal" id="qrModal">
-    <button class="modal-close" data-close-modal>×</button><span class="modal-kicker">ON-SITE QR</span><h2>味印を受け取る</h2>
-    <p>店頭のTOBESUKI QRを枠内に入れてください。カメラは読み取りにだけ使います。</p>
-    <div id="qrReader"></div><p class="qr-status" id="qrStatus">カメラを起動しています…</p>
-    <button class="demo-link" id="demoStampButton">プロトタイプ用：近くの味印を試す</button>
-  </dialog>
-
-  <div class="toast" id="toast" role="status"></div>
-
-  <script>
-    (function(){
-      "use strict";
-      const DEVICE_KEY = "tobesuki-backup-device-id";
-      const STAMPS_KEY = "tobesuki-guest-stamps";
-
-      function getOrCreateDeviceId(){
-        let id = localStorage.getItem(DEVICE_KEY);
-        if(!id){
-          id = (crypto.randomUUID ? crypto.randomUUID() : (Date.now()+"-"+Math.random().toString(36).slice(2)));
-          localStorage.setItem(DEVICE_KEY, id);
-        }
-        return id;
-      }
-
-      function setStatus(msg){
-        const el = document.getElementById("backupStatus");
-        if(el) el.textContent = msg;
-      }
-
-      document.addEventListener("DOMContentLoaded", function(){
-        const deviceId = getOrCreateDeviceId();
-        const toggleBtn = document.getElementById("backupToggleBtn");
-        const box = document.getElementById("backupBox");
-        const idDisplay = document.getElementById("backupDeviceIdDisplay");
-        const copyBtn = document.getElementById("backupCopyBtn");
-        const saveBtn = document.getElementById("backupSaveBtn");
-        const restoreInput = document.getElementById("backupRestoreInput");
-        const restoreBtn = document.getElementById("backupRestoreBtn");
-
-        if (idDisplay) idDisplay.value = deviceId;
-
-        if (toggleBtn && box) {
-          toggleBtn.addEventListener("click", function(){
-            box.style.display = (box.style.display === "none") ? "block" : "none";
-          });
-        }
-
-        if (copyBtn) {
-          copyBtn.addEventListener("click", async function(){
-            try{
-              await navigator.clipboard.writeText(deviceId);
-              setStatus("コピーしました。");
-            }catch{
-              setStatus("コピーできませんでした。手動で選択してください。");
-            }
-          });
-        }
-
-        if (saveBtn) {
-          saveBtn.addEventListener("click", async function(){
-            setStatus("バックアップ中…");
-            try{
-              const storeIds = JSON.parse(localStorage.getItem(STAMPS_KEY) || "[]");
-              const res = await fetch("/api/backup-stamps", {
-                method: "POST",
-                headers: {"Content-Type":"application/json"},
-                body: JSON.stringify({ deviceId, storeIds })
-              });
-              if(!res.ok) throw new Error("保存に失敗");
-              setStatus(`${storeIds.length}件の味印をバックアップしました。`);
-            }catch(e){
-              setStatus("バックアップに失敗しました。通信環境をご確認ください。");
-            }
-          });
-        }
-
-        if (restoreBtn) {
-          restoreBtn.addEventListener("click", async function(){
-            const targetId = restoreInput.value.trim();
-            if(!targetId){
-              setStatus("端末IDを入力してください.");
-              return;
-            }
-            setStatus("復元中…");
-            try{
-              const res = await fetch("/api/backup-stamps?device=" + encodeURIComponent(targetId));
-              if(!res.ok) throw new Error("取得に失敗");
-              const data = await res.json();
-              if(!data.found){
-                setStatus("そのIDのバックアップは見つかりませんでした.");
-                return;
-              }
-              localStorage.setItem(STAMPS_KEY, JSON.stringify(data.storeIds));
-              setStatus(`${data.storeIds.length}件を復元しました。再読み込みします…`);
-              setTimeout(() => location.reload(), 1200);
-            }catch(e){
-              setStatus("復元に失敗しました。通信環境をご確認ください。");
-            }
-          });
-        }
-      });
-    })();
-  </script>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>TOBESUKI · LIVESTORY</span>
+      <a href="/quest.html">地図・味印の試作版</a>
+    </div>
+  </footer>
 </body>
 </html>
