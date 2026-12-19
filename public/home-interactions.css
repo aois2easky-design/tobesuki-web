@@ -1,0 +1,42 @@
+/* Layered opening motion on the TOBESUKI home screen. */
+.hero-art { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hero-ribbon, .hero-spark { position: absolute; display: block; }
+.hero-ribbon { right: -21%; width: 76%; height: 42%; border-radius: 49% 51% 62% 38%; opacity: .73; }
+.ribbon-gold { top: 5%; border: clamp(15px, 4vw, 34px) solid #dbb266; transform: rotate(-27deg); }
+.ribbon-green { top: 19%; right: -32%; border: clamp(13px, 3vw, 29px) solid #8cae89; transform: rotate(25deg); opacity: .58; }
+.hero-spark { border-radius: 50% 50% 50% 15%; }
+.spark-gold { top: 14%; right: 28%; width: 19px; height: 19px; background: #f1d28e; transform: rotate(-25deg); }
+.spark-pink { top: 52%; right: 10%; width: 29px; height: 29px; background: #e4a297; transform: rotate(17deg); }
+.hero::after { pointer-events: none; }
+@media (max-width: 440px) {
+  .hero-ribbon { opacity: .36; }
+  .ribbon-gold { right: -35%; }
+  .ribbon-green { right: -44%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-art > * { animation: arrival .72s cubic-bezier(.18,.7,.18,1) backwards; }
+  .ribbon-green { animation-delay: .16s; }
+  .spark-gold { animation-delay: .25s; }
+  .spark-pink { animation-delay: .34s; }
+  @keyframes arrival { from { translate: 40px 26px; scale: .79; opacity: 0; } }
+  .home-enter { animation: home-entry .55s ease-out backwards; }
+  @keyframes home-entry { from { opacity: .3; translate: 0 18px; } }
+  @supports (animation-timeline: scroll()) {
+    .hero-art { animation: pan-art linear both; animation-timeline: view(); animation-range: exit 0% exit 80%; }
+    @keyframes pan-art { to { translate: 0 12%; } }
+  }
+}
+.store-drawer { display: flex; flex-direction: column; overflow: hidden; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.store-drawer:not(.open) { pointer-events: none; }
+.drawer-dismiss { display: flex; justify-content: flex-end; flex: 0 0 auto; padding: 6px 12px; background: #193f35; }
+.drawer-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.modal-dismiss { display: flex; justify-content: flex-end; position: sticky; top: 0; z-index: 10; margin: -24px -10px 4px 0; pointer-events: none; }
+.drawer-dismiss .drawer-close, .modal-dismiss .modal-close {
+  position: static; min-width: 48px; min-height: 48px; display: inline-grid; place-items: center;
+  padding: 0; border-radius: 50%; font-size: 26px; line-height: 1; pointer-events: auto; touch-action: manipulation;
+}
+.modal-dismiss .modal-close { background: #fffaf1; color: #193f35; border: 1px solid #70867c; }
+.drawer-close:focus-visible, .modal-close:focus-visible { outline: 2px solid #d49a58; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .hero .reveal, .store-drawer, .drawer-backdrop { animation: none; transition: none; }
+}

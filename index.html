@@ -4,14 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#15352d" />
-  <meta name="description" content="北海道の好きな味から、作り手と次の訪問先へ。地域の味を現地で体験し記録するフードクエスト。" />
+  <meta name="description" content="北海道の乳製品・肉・卵から、畜産の作り手と次の味へ。登録なしで行き先を探し、旅程をつくれます。" />
   <title>TOBESUKI｜味のつづきを、たどる。</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="/index-drfxcrpt.js"></script>
-  <link rel="stylesheet" crossorigin href="/index-bor2vwtq.css">
+  <script type="module" crossorigin src="./public/index-drfxcrpt.js?v=5"></script>
+  <link rel="stylesheet" crossorigin href="./public/index-bor2vwtq.css">
+  <link rel="stylesheet" href="./public/home-interactions.css?v=1">
   <style>
+    .trip-filters,.purchase-links { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+    .trip-filters { padding:.65rem 0; font-size:.9rem; }
+    .trip-filters select { padding:.35rem; max-width:100%; }
+    .purchase-info { margin:1rem 0; padding:1rem; background:#f6f2e6; }
+    .purchase-info h3 { margin:0 0 .6rem; }
+    .purchase-info dl div { display:grid; grid-template-columns:5.5rem 1fr; gap:.4rem; margin:.35rem 0; }
+    .purchase-info dd { margin:0; overflow-wrap:anywhere; }
+    .purchase-info small { display:block; }
+    .purchase-links a { padding:.4rem 0; }
+    #shareRouteFallback { width:100%; padding:.5rem; }
+    [hidden] { display:none !important; }
     .cycle-track {
       display: flex !important;
       flex-wrap: wrap !important;
@@ -76,25 +88,25 @@
       <button class="brand" data-view="home" aria-label="ホームへ">
         <span class="brand-mark">T</span><span><strong>TOBESUKI</strong><small>味のつづきを、たどる。</small></span>
       </button>
-      <button class="account-pill" id="accountButton"><span class="account-dot"></span><span id="accountLabel">旅人登録</span></button>
+      <button class="account-pill" data-view="book">味印帳</button>
     </header>
 
     <main>
       <section class="view active" id="view-home">
         <section class="hero">
-          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-art" aria-hidden="true"><i class="hero-ribbon ribbon-gold"></i><i class="hero-ribbon ribbon-green"></i><i class="hero-spark spark-gold"></i><i class="hero-spark spark-pink"></i></div>
           <div class="hero-copy reveal">
-            <p class="eyebrow"><span>HOKKAIDO FOOD QUEST</span><b>全道106拠点</b></p>
+            <p class="eyebrow"><span>HOKKAIDO FOOD QUEST</span><b id="catalogCount">北海道 125件掲載</b></p>
             <h1>好きな味の<br><em>つづき</em>へ。</h1>
-            <p class="hero-lead">消えるかもしれない地域の味を、義務ではなく好奇心で訪ねる。作り手の物語が、次の一軒への地図になる。</p>
+            <p class="hero-lead">北海道の牛乳、チーズ、肉、卵。好きな味から作り手の物語を知り、次の一軒へ。</p>
             <div class="hero-actions">
               <button class="primary-btn" data-view="map">現在地から探す <span>↗</span></button>
-              <button class="text-btn" data-view="discover">106の物語を見る</button>
+              <button class="text-btn" data-view="discover">畜産の味を探す</button>
             </div>
           </div>
           <div class="quest-card reveal delay-1">
             <div class="quest-card-top"><span>あなたの旅の記録</span><b>QUEST 01</b></div>
-            <div class="quest-stats"><strong id="heroStampCount">0</strong><span>/ 106<br>味印</span></div>
+            <div class="quest-stats"><strong id="heroStampCount">0</strong><span><br>味印</span></div>
             <div class="quest-progress"><i id="heroProgress"></i></div>
             <p id="heroMessage">最初の一杯から、北海道の物語が動き出す。</p>
           </div>
@@ -124,13 +136,14 @@
       </section>
 
       <section class="view" id="view-discover">
-        <div class="page-head"><span>DISCOVER 106 STORIES</span><h1>全道の味を探す</h1><p>ランキングではなく、気になる考え方から選ぶ。</p></div>
+        <div class="page-head"><span>HOKKAIDO FARM FOODS</span><h1>全道の味を探す</h1><p>ランキングではなく、気になる考え方から選ぶ。</p></div>
         <div class="sticky-tools">
           <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="店名・味・物語で検索" /></label>
+          <div class="trip-filters"><label>商品 <select id="productFilter"></select></label><label><input id="openFilter" type="checkbox"> 営業時間内（確認済み）</label></div>
           <div class="filter-scroll" id="regionFilters"></div>
           <div class="filter-scroll story-filter" id="storyFilters"></div>
         </div>
-        <div class="result-meta"><strong id="resultCount">106</strong>件の物語 <button id="nearSortButton">現在地に近い順</button></div>
+        <div class="result-meta"><strong id="resultCount">0</strong>件の物語 <button id="nearSortButton">現在地に近い順</button></div>
         <div class="store-grid" id="storeGrid"></div>
       </section>
 
@@ -149,8 +162,10 @@
         <div class="journey-builder">
           <div class="journey-summary"><span>選択中</span><strong><b id="routeCount">0</b> SPOTS</strong><p id="routeSummary">気になる店の「旅に追加」を押してください。</p></div>
           <div id="routeTimeline" class="route-timeline empty"></div>
-          <div class="journey-actions"><button class="secondary-btn" id="autoRouteButton">近くから自動提案</button><button class="primary-btn" id="drawRouteButton">道筋を地図で見る</button></div>
-          <button class="save-route-btn" id="saveRouteButton">この旅をアカウントに保存</button>
+          <div class="journey-actions"><button class="secondary-btn" id="autoRouteButton">車で行ける近くの一軒を提案</button><button class="primary-btn" id="drawRouteButton">道筋を地図で見る</button></div>
+          <button class="save-route-btn" id="saveRouteButton">この端末に保存</button>
+          <button class="save-route-btn" id="shareRouteButton">旅程リンクを共有</button>
+          <input id="shareRouteFallback" aria-label="共有用の旅程リンク" readonly hidden>
         </div>
         <section class="route-philosophy section-pad"><span class="section-kicker">NOT A RANKING</span><h2>近いから、だけでは<br>つながない。</h2><p>同じ味の店を並べるのではなく、意味の連鎖を育てます。</p></section>
       </section>
@@ -161,6 +176,7 @@
           <div class="book-count"><strong id="bookCount">0</strong><span>味との出会い</span></div>
         </div>
         <div class="book-controls"><p id="bookMessage">まだ白いページです。現地でQRを読み取ると、最初の印が残ります。</p><button class="primary-btn" id="bookQrButton">QRで記録</button></div>
+        <p class="section-pad" style="padding-block:1rem">味印はこの端末に保存されます。 <button class="text-btn" id="accountButton" hidden><span class="account-dot"></span><span id="accountLabel">登録・ログイン</span></button></p>
         <div class="stamp-book" id="stampBook"></div>
       </section>
     </main>
@@ -175,12 +191,15 @@
   </div>
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="store-drawer" id="storeDrawer" aria-hidden="true"></aside>
+  <aside class="store-drawer" id="storeDrawer" aria-hidden="true" inert>
+    <div class="drawer-dismiss"><button type="button" class="drawer-close" id="drawerCloseButton" aria-label="店舗の詳細を閉じる">×</button></div>
+    <div class="drawer-scroll" id="storeDrawerBody"></div>
+  </aside>
 
   <dialog class="modal" id="authModal">
-    <button class="modal-close" data-close-modal>×</button>
+    <div class="modal-dismiss"><button type="button" class="modal-close" data-close-modal aria-label="閉じる">×</button></div>
     <span class="modal-kicker">TRAVELER ACCOUNT</span><h2 id="authTitle">旅の記録を、持ち歩く。</h2>
-    <p id="authIntro">登録すると味印と旅程がデータベースに保存され、別の端末でも続きを楽しめます。</p>
+    <p id="authIntro">味印をアカウントで利用するには登録・ログインしてください。</p>
     <form id="authForm">
       <label id="nameField">旅人名<input name="name" autocomplete="name" placeholder="例：ミルク旅人" /></label>
       <label>メールアドレス<input name="email" type="email" autocomplete="email" required /></label>
@@ -188,11 +207,11 @@
       <p class="form-error" id="authError"></p><button class="primary-btn wide" type="submit" id="authSubmit">無料で旅人登録</button>
     </form>
     <button class="auth-switch" id="authSwitch">登録済みの方はこちら</button>
-    <div class="signed-in-panel" id="signedInPanel" hidden><div class="traveler-avatar">旅</div><strong id="signedInName"></strong><small id="signedInEmail"></small><button class="secondary-btn" id="signOutButton">ログアウト</button></div>
+    <div class="signed-in-panel" id="signedInPanel" hidden><div class="traveler-avatar">旅</div><strong id="signedInName"></strong><small id="signedInEmail"></small><button class="secondary-btn" id="logoutButton">ログアウト</button></div>
   </dialog>
 
   <dialog class="modal qr-modal" id="qrModal">
-    <button class="modal-close" data-close-modal>×</button><span class="modal-kicker">ON-SITE QR</span><h2>味印を受け取る</h2>
+    <div class="modal-dismiss"><button type="button" class="modal-close" data-close-modal aria-label="閉じる">×</button></div><span class="modal-kicker">ON-SITE QR</span><h2>味印を受け取る</h2>
     <p>店頭のTOBESUKI QRを枠内に入れてください。カメラは読み取りにだけ使います。</p>
     <div id="qrReader"></div><p class="qr-status" id="qrStatus">カメラを起動しています…</p>
     <button class="demo-link" id="demoStampButton">プロトタイプ用：近くの味印を試す</button>
