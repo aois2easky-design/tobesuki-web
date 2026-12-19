@@ -9,8 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="/index-drfxcrpt.js?v=4"></script>
+  <script type="module" crossorigin src="/index-drfxcrpt.js?v=5"></script>
   <link rel="stylesheet" crossorigin href="/index-bor2vwtq.css">
+  <link rel="stylesheet" href="/home-interactions.css?v=1">
   <style>
     .trip-filters,.purchase-links { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
     .trip-filters { padding:.65rem 0; font-size:.9rem; }
@@ -93,7 +94,7 @@
     <main>
       <section class="view active" id="view-home">
         <section class="hero">
-          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-art" aria-hidden="true"><i class="hero-ribbon ribbon-gold"></i><i class="hero-ribbon ribbon-green"></i><i class="hero-spark spark-gold"></i><i class="hero-spark spark-pink"></i></div>
           <div class="hero-copy reveal">
             <p class="eyebrow"><span>HOKKAIDO FOOD QUEST</span><b id="catalogCount">北海道 125件掲載</b></p>
             <h1>好きな味の<br><em>つづき</em>へ。</h1>
@@ -190,10 +191,13 @@
   </div>
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="store-drawer" id="storeDrawer" aria-hidden="true"></aside>
+  <aside class="store-drawer" id="storeDrawer" aria-hidden="true" inert>
+    <div class="drawer-dismiss"><button type="button" class="drawer-close" id="drawerCloseButton" aria-label="店舗の詳細を閉じる">×</button></div>
+    <div class="drawer-scroll" id="storeDrawerBody"></div>
+  </aside>
 
   <dialog class="modal" id="authModal">
-    <button class="modal-close" data-close-modal>×</button>
+    <div class="modal-dismiss"><button type="button" class="modal-close" data-close-modal aria-label="閉じる">×</button></div>
     <span class="modal-kicker">TRAVELER ACCOUNT</span><h2 id="authTitle">旅の記録を、持ち歩く。</h2>
     <p id="authIntro">味印をアカウントで利用するには登録・ログインしてください。</p>
     <form id="authForm">
@@ -207,7 +211,7 @@
   </dialog>
 
   <dialog class="modal qr-modal" id="qrModal">
-    <button class="modal-close" data-close-modal>×</button><span class="modal-kicker">ON-SITE QR</span><h2>味印を受け取る</h2>
+    <div class="modal-dismiss"><button type="button" class="modal-close" data-close-modal aria-label="閉じる">×</button></div><span class="modal-kicker">ON-SITE QR</span><h2>味印を受け取る</h2>
     <p>店頭のTOBESUKI QRを枠内に入れてください。カメラは読み取りにだけ使います。</p>
     <div id="qrReader"></div><p class="qr-status" id="qrStatus">カメラを起動しています…</p>
     <button class="demo-link" id="demoStampButton">プロトタイプ用：近くの味印を試す</button>
