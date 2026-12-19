@@ -18,7 +18,7 @@ export const details = {
     shop:"https://mirutonhouse.stores.jp/", source:"https://kitafarm.com/product/"
   },
   "store-106": {
-    categories:["cheese"], maker:"本間 幸雄・ひとみ", place:"公式オンラインショップ・公式サイト掲載の取扱店",
+    categories:["cheese"], visitUnverified:true, maker:"本間 幸雄・ひとみ", place:"公式オンラインショップ・公式サイト掲載の取扱店",
     items:[["幸（さち）","容量・在庫によって異なるため公式通販で確認"]],
     delivery:"公式通販で配送可", shop:"https://shiawasecheese.myshopify.com/",
     source:"https://shiawasecheese.com/", people:"https://shiawasecheese.com/",
@@ -85,18 +85,6 @@ export function readSharedRoute(url, stores) {
   if (!ids) return [];
   const allowed = new Set(stores.map(store => store.id));
   return [...new Set(ids.split(",").filter(id => allowed.has(id) && !details[id]?.onlineOnly))].slice(0, 12);
-}
-
-export function nextStop(store, stores, distance) {
-  const link = details[store.id]?.next;
-  if (link) {
-    const target = stores.find(item => item.id === link.id);
-    if (target) return {target, reason:link.reason, verified:true};
-  }
-  const nearby = stores.filter(item => item.id !== store.id && item.region === store.region && !details[item.id]?.onlineOnly)
-    .sort((a,b) => distance(store,a) - distance(store,b))[0];
-  if (!nearby) return null;
-  return {target:nearby, reason:"同じ地域で近い一軒です。作り手同士のつながりは確認されていません。", verified:false};
 }
 
 export function purchaseInfo(store, escape) {
