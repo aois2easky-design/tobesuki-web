@@ -75,7 +75,7 @@ const pilotEvents = new Set(["story_view", "next_stop_tap", "route_add", "visit_
 function isStoreId(value) {
   if (typeof value !== "string" || !/^store-\d{3}$/.test(value)) return false;
   const number = Number(value.slice(6));
-  return number >= 1 && number <= 109;
+  return number >= 1 && number <= 125;
 }
 
 function pilotDay(now = new Date()) {
